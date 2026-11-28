@@ -1,0 +1,5 @@
+# 10-stage arbiter PUF
+Reconstructed Verilog educational model targeting Intel MAX 10 DE10-Lite. Ten challenge bits select straight/cross paths; an arbiter samples their arrival order to produce ONE response bit per challenge. A 10-bit fingerprint can be assembled using ten fixed challenges, but uniqueness is not guaranteed.
+Architecture: launch -> 10 paired multiplexing stages -> D flip-flop arbiter -> response.
+Quartus: create project for actual DE10-Lite device, add rtl/arbiter_puf.v, set top module, assign pins from board manual. Synthesis can collapse equivalent paths; keep attributes alone do not guarantee physical implementation. Inspect post-fit netlist and use device-specific placement/routing constraints before hardware use. Do not use as cryptographic security primitive without evaluation.
+ModelSim: vlog rtl/arbiter_puf.v sim/tb_arbiter_puf.v; vsim tb_arbiter_puf; run -all. Zero-delay RTL cannot establish physical race behavior. Test repeated challenges across voltage/temperature and devices, calculate intra/inter-device Hamming distances. No measured uniqueness or reliability claimed.
